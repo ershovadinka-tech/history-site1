@@ -6,7 +6,9 @@
   <title>Хронос: путеводитель времени</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       font-family: Georgia, "Times New Roman", serif;
@@ -62,7 +64,9 @@
       transition: background-color 0.2s, transform 0.1s;
     }
 
-    button:active { transform: scale(0.98); }
+    button:active {
+      transform: scale(0.98);
+    }
 
     .region-btn,
     .subregion-btn,
@@ -94,12 +98,14 @@
       border-color: #D6B36A;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     #content-area {
-      max-width: 850px;
+      max-width: 900px;
       margin: 25px auto;
-      padding: 26px;
+      padding: 28px;
       background: #F4EFE5;
       color: #263149;
       border: 1px solid #C5A15D;
@@ -109,52 +115,104 @@
     }
 
     .period-title {
-      font-size: 23px;
-      margin-bottom: 20px;
+      font-size: 24px;
+      margin-bottom: 24px;
       color: #702B40;
       border-bottom: 2px solid #D6BD8A;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       line-height: 1.5;
+      font-weight: bold;
     }
+
+    /* Карточки групп событий */
+
+    .event-group {
+      margin: 0 0 25px;
+      padding: 18px 20px;
+      background: #FFFCF6;
+      border: 1px solid #E3D5BC;
+      border-left: 4px solid #8B3447;
+      border-radius: 7px;
+      box-shadow: 0 2px 7px rgba(38, 49, 73, 0.06);
+    }
+
+    /* Имена князей и заголовки */
+
+    .event-group-title {
+      color: #702B40;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: bold;
+      line-height: 1.4;
+      margin: 0 0 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #D6BD8A;
+    }
+
+    /* Строки событий */
 
     .event-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-      border-left: 4px solid #8B3447;
-      padding: 3px 0 3px 12px;
+      display: grid;
+      grid-template-columns: 135px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 12px 0;
+      margin: 0;
+      border-bottom: 1px solid #EAE2D5;
     }
 
+    .event-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    /* Даты */
+
     .event-date {
-      flex: 0 0 135px;
-      font-weight: bold;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: #E8EDF3;
       color: #243A5A;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
       line-height: 1.5;
     }
+
+    /* Описания */
+
+    .event-desc {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3D414B;
+      margin: 0;
+    }
+
+    /* Заголовки древнерусских разделов */
 
     .event-subtitle {
       color: #702B40;
-      margin: 0 0 6px;
-      font-size: 17px;
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 8px;
+      font-size: 18px;
       font-weight: bold;
+      font-style: italic;
       line-height: 1.4;
-    }
-
-    .event-desc {
-      flex: 1;
-      line-height: 1.6;
-      color: #3D414B;
-      margin: 0;
     }
 
     .note {
       font-size: 13px;
       color: #665C50;
-      margin-top: 22px;
+      margin-top: 25px;
       border-top: 1px solid #D6BD8A;
-      padding-top: 14px;
+      padding-top: 15px;
       line-height: 1.7;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     footer {
@@ -164,26 +222,52 @@
       margin: 30px 0 10px;
     }
 
+    /* Адаптация для телефонов */
+
     @media (max-width: 600px) {
-      body { padding: 14px; }
-
-      #content-area { padding: 18px; }
-
-      .event-row {
-        flex-direction: column;
-        gap: 5px;
+      body {
+        padding: 14px;
       }
 
-      .event-date { flex-basis: auto; }
+      #content-area {
+        padding: 18px;
+      }
 
-      .period-title { font-size: 20px; }
+      .period-title {
+        font-size: 20px;
+      }
 
-      button { padding: 10px 12px; }
+      .event-group {
+        padding: 14px;
+        margin-bottom: 18px;
+      }
+
+      .event-group-title {
+        font-size: 18px;
+      }
+
+      .event-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .event-date {
+        font-size: 12px;
+      }
+
+      .event-desc {
+        font-size: 14px;
+      }
+
+      button {
+        padding: 10px 12px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <h1>Хронос: путеводитель времени</h1>
 
   <p class="subtitle">
@@ -502,51 +586,303 @@
             title: "Средние века",
             dates: "IX–XV вв.",
             events: [
-              ["862", "Призвание варягов, начало правления Рюрика"],
-              ["879", "Смерть Рюрика, начало правления Олега"],
-              ["882", "Объединение Новгорода и Киева Олегом"],
-              ["907", "Поход Олега на Царьград"],
-              ["911", "Договор Олега с Византией"],
-              ["941", "Поход Игоря на Византию"],
-              ["944", "Договор Игоря с Византией"],
-              ["945", "Убийство Игоря древлянами"],
-              ["964–972", "Правление Святослава"],
-              ["965", "Разгром Хазарского каганата"],
-              ["980–1015", "Правление Владимира Святославича"],
-              ["988", "Крещение Руси"],
-              ["1019–1054", "Правление Ярослава Мудрого"],
-              ["1037", "Строительство Софии Киевской"],
-              ["1043", "Последний поход Руси на Византию"],
-              ["1097", "Любечский съезд князей"],
-              ["1113–1125", "Правление Владимира Мономаха"],
-              ["1113", "«Повесть временных лет» (ок.)"],
-              ["1132", "Смерть Мстислава Великого, начало раздробленности"],
-              ["1147", "Первое упоминание Москвы"],
-              ["1185", "Поход Игоря Святославича на половцев («Слово о полку Игореве»)"],
-              ["1223", "Битва на реке Калке"],
-              ["1237–1241", "Нашествие Батыя на Русь"],
-              ["1240", "Невская битва; разорение Киева"],
-              ["1242", "Ледовое побоище"],
-              ["1243", "Образование Золотой Орды, начало ордынской зависимости"],
-              ["1252–1263", "Правление Александра Невского во Владимире"],
-              ["1325–1340", "Правление Ивана Калиты"],
-              ["1367", "Строительство белокаменного Кремля в Москве"],
-              ["1378", "Битва на реке Воже"],
-              ["1380", "Куликовская битва"],
-              ["1382", "Разорение Москвы Тохтамышем"],
-              ["1410", "Грюнвальдская битва"],
-              ["1425–1462", "Правление Василия II, феодальная война"],
-              ["1439", "Флорентийская уния"],
-              ["1448", "Автокефалия Русской церкви"],
-              ["1453", "Падение Константинополя"],
-              ["1462–1505", "Правление Ивана III"],
-              ["1471", "Битва на реке Шелони"],
-              ["1478", "Присоединение Новгорода к Москве"],
-              ["1480", "Стояние на реке Угре, конец ордынского ига"],
-              ["1485", "Присоединение Твери"],
-              ["1497", "Судебник Ивана III"]
+              {
+                date: "862",
+                subtitle: "Князь Рюрик (862–879)",
+                description: "Призвание варягов. Начало княжения Рюрика в Новгороде."
+              },
+              {
+                date: "879–912",
+                subtitle: "Князь Олег Вещий",
+                description: "Начало правления Олега после смерти Рюрика."
+              },
+              {
+                date: "882",
+                description: "Захват Киева. Объединение Новгорода и Киева под властью одного князя."
+              },
+              {
+                date: "907",
+                description: "Поход на Константинополь."
+              },
+              {
+                date: "911",
+                description: "Заключение договора Руси с Византией."
+              },
+              {
+                date: "912–945",
+                subtitle: "Князь Игорь Рюрикович",
+                description: "Правление князя Игоря."
+              },
+              {
+                date: "941",
+                description: "Поход Игоря на Константинополь."
+              },
+              {
+                date: "944",
+                description: "Поход на Византию и заключение договора с ней."
+              },
+              {
+                date: "945",
+                description: "Восстание древлян. Гибель князя Игоря."
+              },
+              {
+                date: "945–964",
+                subtitle: "Княгиня Ольга",
+                description: "Правление Ольги. Установление уроков и погостов — упорядочение сбора дани."
+              },
+              {
+                date: "964–972",
+                subtitle: "Князь Святослав Игоревич",
+                description: "Правление Святослава. Военные походы, разгром Хазарского каганата, походы на Балканы."
+              },
+              {
+                date: "972–980",
+                subtitle: "Князь Ярополк Святославич",
+                description: "Междоусобная борьба сыновей Святослава."
+              },
+              {
+                date: "980–1015",
+                subtitle: "Князь Владимир Святославич",
+                description: "Княжение Владимира. Укрепление Древнерусского государства."
+              },
+              {
+                date: "980",
+                description: "Языческая реформа."
+              },
+              {
+                date: "988",
+                description: "Крещение Руси. Принятие христианства из Византии."
+              },
+              {
+                date: "1016–1018",
+                subtitle: "Князь Ярослав Мудрый",
+                description: "Первый период княжения Ярослава в Киеве."
+              },
+              {
+                date: "1019–1054",
+                subtitle: "Князь Ярослав Мудрый",
+                description: "Окончательное утверждение Ярослава на киевском престоле. Расцвет Древнерусского государства."
+              },
+              {
+                date: "1016",
+                description: "Создание «Русской Правды» — первого письменного сборника законов Руси."
+              },
+              {
+                date: "1036",
+                description: "Разгром печенегов под Киевом."
+              },
+              {
+                date: "1051",
+                description: "Избрание Илариона первым русским митрополитом."
+              },
+              {
+                date: "1072",
+                subtitle: "Князья Ярославичи",
+                description: "Создание «Правды Ярославичей» — дополнения к «Русской Правде»."
+              },
+              {
+                date: "1097",
+                subtitle: "Княжеские съезды",
+                description: "Любечский съезд князей. Принцип «каждый да держит отчину свою»."
+              },
+              {
+                date: "1113–1125",
+                subtitle: "Князь Владимир Мономах",
+                description: "Княжение Владимира Мономаха в Киеве. Укрепление княжеской власти."
+              },
+              {
+                date: "Начало XII века (1110-е)",
+                subtitle: "Летописание",
+                description: "Создание «Повести временных лет»."
+              },
+              {
+                date: "1125–1132",
+                subtitle: "Князь Мстислав Великий",
+                description: "Последний период относительного единства Руси."
+              },
+
+              // РАЗДРОБЛЕННОСТЬ
+
+              {
+                date: "1132",
+                subtitle: "Начало политической раздробленности",
+                description: "Распад Древнерусского государства на самостоятельные княжества."
+              },
+              {
+                date: "1136",
+                subtitle: "Новгородская республика",
+                description: "Изгнание князя Всеволода Мстиславича. Установление республиканского правления в Новгороде."
+              },
+              {
+                date: "1147",
+                subtitle: "Князь Юрий Долгорукий",
+                description: "Первое летописное упоминание Москвы."
+              },
+              {
+                date: "1157–1174",
+                subtitle: "Князь Андрей Боголюбский",
+                description: "Княжение во Владимиро-Суздальской земле. Усиление Владимирского княжества."
+              },
+              {
+                date: "1169",
+                description: "Взятие Киева войсками Андрея Боголюбского."
+              },
+              {
+                date: "1176–1212",
+                subtitle: "Князь Всеволод Большое Гнездо",
+                description: "Правление во Владимиро-Суздальском княжестве."
+              },
+              {
+                date: "1185",
+                subtitle: "Князь Игорь Святославич",
+                description: "Неудачный поход против половцев. Событие отражено в «Слове о полку Игореве»."
+              },
+
+              // МОНГОЛЬСКОЕ НАШЕСТВИЕ
+
+              {
+                date: "1223",
+                subtitle: "Битва на реке Калке",
+                description: "Первое крупное столкновение русских князей с монголами."
+              },
+              {
+                date: "1237–1241",
+                subtitle: "Нашествие Батыя",
+                description: "Монгольское завоевание русских земель."
+              },
+              {
+                date: "1237–1238",
+                description: "Разорение Рязанского и Владимиро-Суздальского княжеств."
+              },
+              {
+                date: "1238",
+                description: "Битва на реке Сити. Гибель владимирского князя Юрия Всеволодовича."
+              },
+              {
+                date: "1239–1240",
+                description: "Поход монголов на Южную Русь. Взятие Киева в 1240 году."
+              },
+              {
+                date: "15 июля 1240",
+                subtitle: "Князь Александр Невский",
+                description: "Невская битва. Победа новгородского войска над шведами."
+              },
+              {
+                date: "1242",
+                description: "Ледовое побоище на Чудском озере. Победа над немецкими рыцарями."
+              },
+              {
+                date: "1242–1243",
+                subtitle: "Золотая Орда",
+                description: "Образование Улуса Джучи — государства, известного как Золотая Орда."
+              },
+              {
+                date: "1252–1263",
+                subtitle: "Князь Александр Невский",
+                description: "Княжение во Владимире. Политика сотрудничества с Ордой."
+              },
+              {
+                date: "1257–1259",
+                subtitle: "Зависимость от Золотой Орды",
+                description: "Проведение ордынской переписи населения русских земель."
+              },
+              {
+                date: "1299",
+                subtitle: "Русская православная церковь",
+                description: "Перенос митрополичьей кафедры из Киева во Владимир."
+              },
+
+              // ВОЗВЫШЕНИЕ МОСКВЫ
+
+              {
+                date: "1325–1340",
+                subtitle: "Князь Иван Калита",
+                description: "Княжение в Москве. Усиление Московского княжества."
+              },
+              {
+                date: "1325",
+                description: "Перенос митрополичьей кафедры в Москву."
+              },
+              {
+                date: "1327",
+                description: "Антиордынское восстание в Твери. Участие московского войска в его подавлении."
+              },
+              {
+                date: "1359–1389",
+                subtitle: "Князь Дмитрий Донской",
+                description: "Княжение Дмитрия Ивановича в Москве."
+              },
+              {
+                date: "1367",
+                description: "Начало строительства белокаменного Кремля в Москве."
+              },
+              {
+                date: "1378",
+                description: "Битва на реке Воже. Победа московского войска над ордынцами."
+              },
+              {
+                date: "8 сентября 1380",
+                description: "Куликовская битва. Победа русских войск над войском Мамая."
+              },
+              {
+                date: "1382",
+                description: "Поход хана Тохтамыша на Москву. Разорение города."
+              },
+              {
+                date: "1389–1425",
+                subtitle: "Князь Василий I",
+                description: "Княжение Василия I в Московском княжестве."
+              },
+              {
+                date: "1395",
+                subtitle: "Тимур и Золотая Орда",
+                description: "Разгром войск Тохтамыша Тимуром."
+              },
+
+              // МОСКОВСКОЕ КНЯЖЕСТВО В XV ВЕКЕ
+
+              {
+                date: "1425–1462",
+                subtitle: "Князь Василий II Тёмный",
+                description: "Княжение Василия II в Московском княжестве."
+              },
+              {
+                date: "1425–1453",
+                subtitle: "Междоусобная война",
+                description: "Борьба за московский престол между Василием II и его родственниками."
+              },
+              {
+                date: "1448",
+                subtitle: "Русская православная церковь",
+                description: "Избрание митрополита Ионы без согласия Константинополя. Начало фактической автокефалии Русской церкви."
+              },
+              {
+                date: "1462–1505",
+                subtitle: "Князь Иван III",
+                description: "Правление Ивана III. Объединение русских земель вокруг Москвы и укрепление единого государства."
+              },
+              {
+                date: "1471",
+                description: "Битва на реке Шелони. Победа московского войска над новгородцами."
+              },
+              {
+                date: "1478",
+                description: "Присоединение Новгородской земли к Московскому государству."
+              },
+              {
+                date: "1480",
+                description: "Стояние на реке Угре. Завершение ордынского владычества."
+              },
+              {
+                date: "1485",
+                description: "Присоединение Тверского княжества к Московскому государству."
+              },
+              {
+                date: "1497",
+                description: "Принятие Судебника — первого общерусского свода законов. Ограничение крестьянского перехода Юрьевым днём."
+              }
             ],
-            note: "Средневековая история Руси: от образования Древнерусского государства до завершения объединения русских земель вокруг Москвы."
+            note: "Средние века в истории России охватывают период от образования Древнерусского государства до объединения русских земель вокруг Москвы. Главные темы: княжеская власть, принятие христианства, политическая раздробленность, монгольское нашествие, борьба с западными завоевателями и возвышение Московского государства."
           },
 
           "early-modern": {
@@ -838,8 +1174,10 @@
       });
     }
 
-    // Отображение исторических событий
+    // Отображение исторических событий с группировкой
     function renderEvents(events) {
+      let currentGroup = null;
+
       events.forEach(item => {
         const event = Array.isArray(item)
           ? {
@@ -849,6 +1187,22 @@
             }
           : item;
 
+        // Новый заголовок начинает новую группу
+        if (event.subtitle || !currentGroup) {
+          currentGroup = document.createElement("section");
+          currentGroup.className = "event-group";
+
+          if (event.subtitle) {
+            const heading = document.createElement("h3");
+            heading.className = "event-group-title";
+            heading.textContent = event.subtitle;
+            currentGroup.appendChild(heading);
+          }
+
+          eventsContainer.appendChild(currentGroup);
+        }
+
+        // Создаём событие
         const row = document.createElement("div");
         row.className = "event-row";
 
@@ -856,24 +1210,12 @@
         dateElement.className = "event-date";
         dateElement.textContent = event.date || "";
 
-        const content = document.createElement("div");
-        content.style.flex = "1";
-        content.style.minWidth = "0";
-
-        if (event.subtitle) {
-          const subtitle = document.createElement("h3");
-          subtitle.className = "event-subtitle";
-          subtitle.textContent = event.subtitle;
-          content.appendChild(subtitle);
-        }
-
         const description = document.createElement("p");
         description.className = "event-desc";
         description.textContent = event.description || "";
 
-        content.appendChild(description);
-        row.append(dateElement, content);
-        eventsContainer.appendChild(row);
+        row.append(dateElement, description);
+        currentGroup.appendChild(row);
       });
     }
 
